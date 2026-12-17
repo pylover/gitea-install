@@ -6,7 +6,7 @@ DLDIR=${HERE}/dl
 
 
 # Gitea
-GITEA_VERSION=1.26.1
+GITEA_VERSION=28.4.0
 GITEA_DLBASEURL=https://dl.gitea.com/gitea
 GITEA_BASHAUTOCOMPLETIONSCRIPT=https://raw.githubusercontent.com/go-gitea/gitea/main/contrib/autocompletion/bash_autocomplete
 GITEA_BINFILE_NAME="gitea-${GITEA_VERSION}-${OS}-${ARCH}"
