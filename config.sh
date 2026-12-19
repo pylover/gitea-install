@@ -21,7 +21,6 @@ USER = ${GITEA_USER}
 PASSWD = ${GITEA_DBPASS}
 SCHEMA = 
 SSL_MODE = disable
-PATH = ${GITEA_WORKINGDIR}/data/${GITEA_DBNAME}.db
 LOG_SQL = false
 
 [repository]
@@ -84,7 +83,7 @@ DEFAULT_TRUST_MODEL = committer
 [security]
 INSTALL_LOCK = true
 INTERNAL_TOKEN = ${INTERNAL_TOKEN}
-PASSWORD_HASH_ALGO = pbkdf2
+PASSWORD_HASH_ALGO = argon2
 
 [oauth2]
 JWT_SECRET = ${JWT_SECRET}
