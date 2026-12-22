@@ -1,3 +1,5 @@
+VERSION ?= $(shell sed -n 's/^version=//p' install.sh)
+
 .PHONY: all
 all: install
 
@@ -18,4 +20,4 @@ dist:
 	tar --exclude='./.git' --exclude='./dist' --exclude='./dl' \
 		--exclude='./vars.*.sh' \
 		--transform='s,^\./,gitea-install/,' \
-		-czf dist/gitea-install.tar.gz .
+		-czf dist/gitea-install-$(VERSION).tar.gz .

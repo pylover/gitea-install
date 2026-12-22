@@ -129,9 +129,10 @@ attachments, database contents, and configuration before running it.
 - `nginx.sh` — reverse proxy site generation
 - `Makefile` — `make install`, `make uninstall`, and `make dist` entry points
 
-Run `make dist` to create `dist/gitea-install.tar.gz`. The archive includes
-the project files and excludes the Git metadata, downloaded files in `dl/`,
-and local `vars.*.sh` overrides.
+Run `make dist` to create `dist/gitea-install-<version>.tar.gz`, using the
+version declared in `install.sh` (currently `0.1.1`). The archive includes the
+project files and excludes the Git metadata, downloaded files in `dl/`, and
+local `vars.*.sh` overrides.
 
 ## License
 
