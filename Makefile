@@ -21,3 +21,8 @@ dist:
 		--exclude='./vars.*.sh' \
 		--transform='s,^\./,gitea-install/,' \
 		-czf dist/gitea-install-$(VERSION).tar.gz .
+
+
+.PHONY: clean
+clean:
+	rm -rf -- dist

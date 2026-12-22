@@ -127,12 +127,14 @@ attachments, database contents, and configuration before running it.
 - `download.sh` — binary download and optional GPG signature verification
 - `systemd.sh` — service unit generation
 - `nginx.sh` — reverse proxy site generation
-- `Makefile` — `make install`, `make uninstall`, and `make dist` entry points
+- `Makefile` — `make install`, `make uninstall`, `make dist`, and `make clean`
+  entry points
 
 Run `make dist` to create `dist/gitea-install-<version>.tar.gz`, using the
-version declared in `install.sh` (currently `0.1.1`). The archive includes the
+version declared in `install.sh` (currently `0.1.2`). The archive includes the
 project files and excludes the Git metadata, downloaded files in `dl/`, and
-local `vars.*.sh` overrides.
+local `vars.*.sh` overrides. Run `make clean` to remove the generated `dist/`
+directory.
 
 ## License
 
