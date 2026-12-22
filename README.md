@@ -131,10 +131,10 @@ attachments, database contents, and configuration before running it.
   entry points
 
 Run `make dist` to create `dist/gitea-install-<version>.tar.gz`, using the
-version declared in `install.sh` (currently `0.1.2`). The archive includes the
-project files and excludes the Git metadata, downloaded files in `dl/`, and
-local `vars.*.sh` overrides. Run `make clean` to remove the generated `dist/`
-directory.
+version declared in `install.sh` (currently `0.1.3`). The archive includes the
+project files and excludes the Git metadata, downloaded files in `dl/`,
+`vars.sh`, and local `vars.*.sh` overrides. `vars.example` is included. Run
+`make clean` to remove the generated `dist/` directory.
 
 ## License
 

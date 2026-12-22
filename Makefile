@@ -18,7 +18,7 @@ uninstall:
 dist:
 	mkdir -p dist
 	tar --exclude='./.git' --exclude='./dist' --exclude='./dl' \
-		--exclude='./vars.*.sh' \
+		--exclude='./vars.sh' --exclude='./vars.*.sh' \
 		--transform='s,^\./,gitea-install/,' \
 		-czf dist/gitea-install-$(VERSION).tar.gz .
 

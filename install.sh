@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-version=0.1.2
+version=0.1.3
 
 show_version () {
   printf '%s\n' "${version}"
