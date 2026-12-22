@@ -1,5 +1,15 @@
 #! /usr/bin/env bash
 
+version=0.1.0
+
+show_version () {
+  printf '%s\n' "${version}"
+}
+
+if [[ "${1:-}" == "--version" ]]; then
+  show_version
+  exit 0
+fi
 
 source ./common.sh
 source ./vars.sh
