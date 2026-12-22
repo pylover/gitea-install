@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-version=0.1.3
+version=0.2.0
 
 show_version () {
   printf '%s\n' "${version}"
@@ -90,7 +90,11 @@ fi
 # Prepare the dtabase
 read -p "Do you want to create and grant db to ${GITEA_USER} user? [Y/n] " 
 if [ -z $REPLY ] || [[ $REPLY =~ ^[Yy]$ ]]; then
-  sql CREATE ROLE ${GITEA_USER} WITH LOGIN PASSWORD \'${GITEA_DBPASS}\'
+  if [ -n "${GITEA_DBPASS}" ]; then
+    sql CREATE ROLE ${GITEA_USER} WITH LOGIN PASSWORD \'${GITEA_DBPASS}\'
+  else
+    sql CREATE ROLE ${GITEA_USER} WITH LOGIN
+  fi
   sql CREATE DATABASE ${GITEA_DBNAME} WITH OWNER ${GITEA_USER} \
     TEMPLATE template0 ENCODING UTF8 LC_COLLATE \'en_US.UTF-8\' \
     LC_CTYPE \'en_US.UTF-8\'

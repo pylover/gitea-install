@@ -56,6 +56,13 @@ Other defaults include the `git` system account, database name
 in `vars.sh` if needed. Since `vars.sh` is tracked, avoid committing local
 passwords or other private settings.
 
+If `GITEA_DBPASS` is empty, the generated Gitea config omits `PASSWD` and
+connects over the local PostgreSQL socket at `/run/postgresql/`. The installer
+creates the `git` database role without a password. PostgreSQL must allow this
+local connection through peer authentication in `pg_hba.conf`; Gitea does not
+select PostgreSQL's authentication method. PostgreSQL treats `ident` on a
+local socket as peer authentication.
+
 ## Install
 
 Run the installer from the repository directory as root (or with `sudo`):
@@ -131,7 +138,7 @@ attachments, database contents, and configuration before running it.
   entry points
 
 Run `make dist` to create `dist/gitea-install-<version>.tar.gz`, using the
-version declared in `install.sh` (currently `0.1.3`). The archive includes the
+version declared in `install.sh` (currently `0.2.0`). The archive includes the
 project files and excludes the Git metadata, downloaded files in `dl/`,
 `vars.sh`, and local `vars.*.sh` overrides. `vars.example` is included. Run
 `make clean` to remove the generated `dist/` directory.

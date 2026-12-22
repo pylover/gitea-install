@@ -2,6 +2,11 @@ gitea_config_create () {
   local LFS_JWT_SECRET=`${GITEA_BIN} generate secret LFS_JWT_SECRET`
   local JWT_SECRET=`${GITEA_BIN} generate secret JWT_SECRET`
   local INTERNAL_TOKEN=`${GITEA_BIN} generate secret INTERNAL_TOKEN`
+  local DB_PASSWORD_CONFIG=
+
+  if [ -n "${GITEA_DBPASS}" ]; then
+    DB_PASSWORD_CONFIG="PASSWD = ${GITEA_DBPASS}"
+  fi
 
   while [ -z "${APP_NAME}" ]; do
     read -p "Please enter title for the website: "  APP_NAME
@@ -15,10 +20,11 @@ RUN_MODE = prod
 
 [database]
 DB_TYPE = postgres
+# PostgreSQL applies local socket authentication for this connection.
 HOST = /run/postgresql/
 NAME = ${GITEA_DBNAME}
 USER = ${GITEA_USER}
-PASSWD = ${GITEA_DBPASS}
+${DB_PASSWORD_CONFIG}
 SCHEMA = 
 SSL_MODE = disable
 LOG_SQL = false
