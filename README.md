@@ -29,35 +29,32 @@ signature verification enabled (the default), its signature and public key.
 
 ## Configure
 
-From a checkout of this repository, create `vars.user.sh` next to `install.sh`:
+Copy the example configuration over `vars.sh`:
 
 ```bash
-GITEA_DOMAIN=git.example.com
-APP_NAME="Example Git"
-GITEA_DBPASS='replace-with-a-strong-database-password'
-
-# Optional: create the initial Gitea administrator when all three are set.
-APP_ADMINUSER=admin
-APP_ADMINEMAIL=admin@example.com
-APP_ADMINPASS='use-a-strong-password'
-
-# Optional: SOCKS5 proxy host and port, for example localhost:1080.
-SOCKS5_PROXY=
-
-# Binary signature verification is enabled by default. Set to no to disable it.
-# GITEA_BINFILE_VERIFY=no
+cp vars.example vars.sh
 ```
 
-`vars.user.sh` is sourced as a shell script, so quote values containing
-spaces or shell-special characters. Keep this file private because it can
-contain the administrator password. If `GITEA_DOMAIN` or `APP_NAME` is
-unset, the installer asks for it. The admin account is created only when
-username, email, and password are all provided.
+Edit `vars.sh` before installing. Set `GITEA_DOMAIN` to your server's
+domain, choose an `APP_NAME`, and replace the example database password
+with a strong one. To create an initial Gitea administrator, set all three
+of `APP_ADMINUSER`, `APP_ADMINEMAIL`, and `APP_ADMINPASS`.
 
-Other defaults in `vars.sh` include the `git` system account, database name
+`vars.example` contains the complete set of defaults and example values.
+It is included in the distribution archive. The installer also supports an
+optional `vars.user.sh` file next to `install.sh`; that file is sourced
+after the values in `vars.sh`.
+
+Quote values containing spaces or shell-special characters. Binary
+signature verification is enabled by default; set `GITEA_BINFILE_VERIFY=no`
+to disable it. If `GITEA_DOMAIN` or `APP_NAME` is unset, the installer asks
+for it. The admin account is created only when all three admin values are
+provided.
+
+Other defaults include the `git` system account, database name
 `gitea`, and data/configuration directories under `/home/git`. Change these
-in `vars.user.sh` if needed; the file is loaded after the defaults. Set a
-strong `GITEA_DBPASS` as shown above instead of keeping the built-in default.
+in `vars.sh` if needed. Since `vars.sh` is tracked, avoid committing local
+passwords or other private settings.
 
 ## Install
 
@@ -100,7 +97,11 @@ attachments, database contents, and configuration before running it.
 - `download.sh` — binary download and optional GPG signature verification
 - `systemd.sh` — service unit generation
 - `nginx.sh` — reverse proxy site generation
-- `Makefile` — `make install` and `make uninstall` entry points
+- `Makefile` — `make install`, `make uninstall`, and `make dist` entry points
+
+Run `make dist` to create `dist/gitea-install.tar.gz`. The archive includes
+the project files and excludes the Git metadata, downloaded files in `dl/`,
+and local `vars.*.sh` overrides.
 
 ## License
 
