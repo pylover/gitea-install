@@ -76,6 +76,36 @@ disables public registration, and sets the public URL to
 setup, or service creation, later steps may not be usable until you complete
 that setup yourself.
 
+## Installed layout
+
+With the default values from `vars.sh`, the installer creates this layout
+under the `git` system account's home directory:
+
+```text
+/home/git/
+├── .config/
+│   ├── gitea.ini  (if configuration setup is selected)
+│   └── systemd/
+│       └── user/
+│           └── gitea.service  (if service setup is selected)
+├── .local/share/bash-completion/completions/gitea  (if selected)
+├── .var/
+│   ├── custom/
+│   ├── data/
+│   │   ├── lfs/
+│   │   └── repositories/
+│   ├── log/
+│   └── gitea.sock  (created while Gitea runs)
+└── bin/
+    └── gitea
+```
+
+If Nginx setup is selected, the site config is written to
+`/etc/nginx/sites-available/GITEA_DOMAIN` and linked from
+`/etc/nginx/sites-enabled/GITEA_DOMAIN`. PostgreSQL stores its database in
+the system PostgreSQL data directory. Override the paths by editing
+`vars.sh` before installation.
+
 ## Uninstall
 
 ```bash
