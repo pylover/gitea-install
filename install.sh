@@ -1,9 +1,24 @@
 #! /usr/bin/env bash
 
-version=0.2.0
+version=0.3.0
 
 show_version () {
   printf '%s\n' "${version}"
+}
+
+certificate_exists_for_domain () {
+  local domain="$1"
+  local certfile
+
+  for certfile in /etc/letsencrypt/live/*/fullchain.pem; do
+    [ -f "${certfile}" ] || continue
+    if openssl x509 -in "${certfile}" -noout -checkhost "${domain}" \
+      >/dev/null 2>&1; then
+      return 0
+    fi
+  done
+
+  return 1
 }
 
 if [[ "${1:-}" == "--version" ]]; then
@@ -137,8 +152,17 @@ if [ -z $REPLY ] || [[ $REPLY =~ ^[Yy]$ ]]; then
   # SSL
   read -p "Do you want to install and enable certbot [N/y] " 
   if [[ $REPLY =~ ^[Yy]$ ]]; then
-    apt install -y certbot python3-certbot-nginx
-    sudo certbot --nginx -d ${GITEA_DOMAIN}
+    main_domain=${GITEA_DOMAIN}
+    if [[ "${GITEA_DOMAIN}" == *.*.* ]]; then
+      main_domain=${GITEA_DOMAIN#*.}
+    fi
+
+    if certificate_exists_for_domain "${main_domain}"; then
+      echo "Certificate for ${main_domain} already exists; skipping Certbot."
+    else
+      apt install -y certbot python3-certbot-nginx
+      sudo certbot --nginx -d ${GITEA_DOMAIN}
+    fi
   fi
 fi
 

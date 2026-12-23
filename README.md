@@ -75,7 +75,10 @@ The installer asks whether to enable Gitea Bash completion, write the Gitea
 configuration, create the PostgreSQL role and database, create and start the
 systemd service, and install/configure Nginx. If Nginx is enabled, it
 separately asks whether to install Certbot and request a certificate for
-`GITEA_DOMAIN`.
+`GITEA_DOMAIN`. Before requesting one, the installer checks for an existing
+Let's Encrypt certificate covering the main domain. For example, with
+`GITEA_DOMAIN=git.dobisel.com`, a certificate covering `dobisel.com` causes
+Certbot issuance to be skipped.
 
 The generated Gitea configuration uses PostgreSQL over the local socket,
 disables public registration, and sets the public URL to
@@ -138,7 +141,7 @@ attachments, database contents, and configuration before running it.
   entry points
 
 Run `make dist` to create `dist/gitea-install-<version>.tar.gz`, using the
-version declared in `install.sh` (currently `0.2.0`). The archive includes the
+version declared in `install.sh` (currently `0.3.0`). The archive includes the
 project files and excludes the Git metadata, downloaded files in `dl/`,
 `vars.sh`, and local `vars.*.sh` overrides. `vars.example` is included. Run
 `make clean` to remove the generated `dist/` directory.
